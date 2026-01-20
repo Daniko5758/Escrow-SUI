@@ -1,0 +1,510 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   THEME TOKENS (Blockchain)
+   ========================= */
+:root {
+  --bg0: 10 12 18;     /* deep */
+  --bg1: 14 17 26;     /* panel */
+  --fg: 232 236 244;   /* text */
+  --muted: 159 170 190;
+
+  --line: 255 255 255; /* borders with alpha */
+  --cyan: 56 189 248;
+  --blue: 59 130 246;
+  --violet: 168 85 247;
+  --pink: 236 72 153;
+  --green: 34 197 94;
+  --red: 244 63 94;
+  --amber: 245 158 11;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: rgb(var(--fg));
+  background: rgb(var(--bg0));
+}
+
+/* =========================
+   APP BACKGROUND
+   ========================= */
+.app-bg {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Base ambient gradients + grid (existing look) */
+.app-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -30;
+  background:
+    radial-gradient(900px 500px at 20% 10%, rgba(var(--cyan), 0.16), transparent 60%),
+    radial-gradient(800px 600px at 80% 20%, rgba(var(--violet), 0.14), transparent 55%),
+    radial-gradient(900px 600px at 60% 85%, rgba(var(--pink), 0.08), transparent 60%),
+    linear-gradient(180deg, rgb(var(--bg0)) 0%, rgb(8 10 16) 100%);
+}
+
+.app-bg::after {
+  /* chain/grid look */
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at top, black 40%, transparent 75%);
+  opacity: 0.35;
+}
+
+.container-app {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* =========================
+   CORE UI PRIMITIVES
+   ========================= */
+.panel {
+  @apply rounded-2xl border backdrop-blur-xl;
+  border-color: rgba(var(--line), 0.12);
+  background: rgba(var(--bg1), 0.55);
+  box-shadow:
+    0 18px 60px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.card {
+  @apply panel p-6;
+}
+
+.muted {
+  color: rgba(var(--muted), 0.9);
+}
+
+.mono {
+  @apply font-mono;
+}
+
+.divider {
+  border-color: rgba(var(--line), 0.12);
+}
+
+.input {
+  @apply w-full rounded-xl px-4 py-3 outline-none border transition;
+  border-color: rgba(var(--line), 0.14);
+  background: rgba(0,0,0,0.25);
+  color: rgb(var(--fg));
+}
+.input::placeholder {
+  color: rgba(var(--muted), 0.75);
+}
+.input:focus {
+  border-color: rgba(var(--cyan), 0.45);
+  box-shadow: 0 0 0 4px rgba(var(--cyan), 0.10);
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition select-none;
+  border: 1px solid rgba(var(--line), 0.14);
+  background: rgba(255,255,255,0.04);
+}
+.btn:hover {
+  background: rgba(255,255,255,0.06);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  @apply px-3 py-2 text-xs rounded-lg;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: rgba(var(--line), 0.10);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.btn-primary {
+  border-color: rgba(var(--cyan), 0.35);
+  background:
+    linear-gradient(135deg, rgba(var(--cyan), 0.22), rgba(var(--violet), 0.18));
+  box-shadow:
+    0 0 0 1px rgba(var(--cyan), 0.06),
+    0 12px 40px rgba(0,0,0,0.45),
+    0 0 24px rgba(var(--cyan), 0.14);
+}
+.btn-primary:hover {
+  box-shadow:
+    0 0 0 1px rgba(var(--cyan), 0.10),
+    0 14px 46px rgba(0,0,0,0.55),
+    0 0 30px rgba(var(--cyan), 0.20);
+}
+
+.badge {
+  @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs border;
+  border-color: rgba(var(--line), 0.14);
+  background: rgba(255,255,255,0.04);
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(var(--cyan), 0.9);
+  box-shadow: 0 0 16px rgba(var(--cyan), 0.35);
+}
+
+.loading-spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 4px solid rgba(255,255,255,0.12);
+  border-top-color: rgba(var(--cyan), 0.9);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =========================
+   NEON OVERRIDES (your perfect look)
+   - Keep minimal
+   - Place after primitives so it wins
+   ========================= */
+.app-bg {
+  background:
+    radial-gradient(800px 500px at 20% 0%, rgba(56,189,248,.22), transparent 60%),
+    radial-gradient(700px 450px at 80% 10%, rgba(168,85,247,.20), transparent 55%),
+    linear-gradient(180deg, #05060b, #070a12) !important;
+}
+
+.panel {
+  border: 1px solid rgba(255,255,255,.12) !important;
+  background: rgba(255,255,255,.04) !important;
+  box-shadow:
+    0 18px 60px rgba(0,0,0,.60),
+    0 0 28px rgba(56,189,248,.10) !important;
+}
+
+/* Neon outline for common controls */
+.btn,
+.badge {
+  border: 1px solid rgba(56,189,248,.25) !important;
+  box-shadow: 0 0 20px rgba(56,189,248,.10) !important;
+}
+
+/* (Optional, subtle) Make hover a bit more alive without changing layout */
+.btn:hover {
+  box-shadow:
+    0 0 26px rgba(56,189,248,.14),
+    0 14px 40px rgba(0,0,0,.45) !important;
+}
+
+/* =========================
+   Neon Text (Soft / Eye-safe)
+   ========================= */
+.neon-title {
+  font-family: var(--font-space), system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  color: rgb(var(--fg));
+
+  /* soft neon glow */
+  text-shadow:
+    0 0 6px rgba(56,189,248,0.25),
+    0 0 14px rgba(56,189,248,0.18);
+}
+.neon-title {
+  font-family: var(--font-space), system-ui, sans-serif;
+}
+/* Soft panel used by JobExplorer */
+.panel-soft{
+  @apply rounded-2xl border backdrop-blur-xl p-5;
+  border-color: rgba(var(--line), 0.10);
+  background: rgba(var(--bg1), 0.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* Secondary button */
+.btn-secondary{
+  border-color: rgba(var(--line), 0.12);
+  background: rgba(255,255,255,0.03);
+}
+.btn-secondary:hover{
+  background: rgba(255,255,255,0.06);
+}
+/* =========================
+   Footer Neon Glow
+   ========================= */
+.footer-neon{
+  position: relative;
+  overflow: hidden;
+}
+
+/* glow layer */
+.footer-neon::before{
+  content:"";
+  position:absolute;
+  inset:-80px -40px -80px -40px;
+  pointer-events:none;
+  z-index: 0;
+  background:
+    radial-gradient(600px 220px at 18% 30%, rgba(56,189,248,.22), transparent 65%),
+    radial-gradient(520px 220px at 78% 10%, rgba(168,85,247,.20), transparent 65%),
+    radial-gradient(520px 220px at 60% 90%, rgba(236,72,153,.10), transparent 70%);
+  filter: blur(6px);
+  opacity: .9;
+}
+
+/* subtle grid / scanlines (optional, biar kerasa cyber) */
+.footer-neon::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: .12;
+  mask-image: radial-gradient(ellipse at 50% 10%, black 35%, transparent 80%);
+}
+
+/* pastiin isi footer ada di atas glow */
+.footer-neon > *{
+  position: relative;
+  z-index: 1;
+}
+/* =========================
+   Wallet Button – Neon Purple
+   ========================= */
+.btn-wallet-neon {
+  position: relative;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: white;
+
+  /* neon gradient */
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.95),
+    rgba(56, 189, 248, 0.95)
+  );
+
+  border: 1px solid rgba(168, 85, 247, 0.55);
+
+  box-shadow:
+    0 0 0 1px rgba(168, 85, 247, 0.25),
+    0 0 22px rgba(168, 85, 247, 0.35),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+
+  transition: all 0.25s ease;
+}
+
+/* glow halo */
+.btn-wallet-neon::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.55),
+    rgba(56, 189, 248, 0.45)
+  );
+  filter: blur(14px);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+/* hover */
+.btn-wallet-neon:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(168, 85, 247, 0.35),
+    0 0 34px rgba(168, 85, 247, 0.55),
+    0 16px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* active */
+.btn-wallet-neon:active {
+  transform: translateY(0);
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.45);
+}
+
+/* =========================
+   Wallet Modal / Dropdown (Neon Glass)
+   ========================= */
+.wallet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.wallet-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 520px at 85% 0%, rgba(168,85,247,0.22), transparent 60%),
+    radial-gradient(800px 520px at 15% 10%, rgba(56,189,248,0.18), transparent 60%),
+    rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+}
+
+.wallet-popover {
+  position: absolute;
+}
+
+.wallet-panel {
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(10, 12, 18, 0.78);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 90px rgba(0,0,0,0.75),
+    0 0 0 1px rgba(255,255,255,0.05) inset,
+    0 0 30px rgba(56,189,248,0.10),
+    0 0 44px rgba(168,85,247,0.10);
+  overflow: hidden;
+  position: relative;
+}
+
+/* neon top line */
+.wallet-panel::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(168,85,247,0),
+    rgba(168,85,247,0.55),
+    rgba(56,189,248,0.55),
+    rgba(168,85,247,0)
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* header */
+.wallet-title {
+  font-family: var(--font-space, system-ui, sans-serif);
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 10px rgba(168,85,247,0.18);
+}
+
+.wallet-subtitle {
+  color: rgba(var(--muted), 0.92);
+}
+
+/* wallet item button */
+.wallet-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.035);
+  transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.wallet-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(56,189,248,0.28);
+  background: rgba(56,189,248,0.06);
+  box-shadow: 0 0 0 1px rgba(56,189,248,0.08), 0 0 26px rgba(168,85,247,0.14);
+}
+
+.wallet-item:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* icon container */
+.wallet-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: linear-gradient(135deg, rgba(168,85,247,0.95), rgba(56,189,248,0.95));
+  box-shadow: 0 0 20px rgba(168,85,247,0.22);
+}
+
+.wallet-icon img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(56,189,248,0.35));
+}
+
+.wallet-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.wallet-name {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.wallet-version {
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(var(--muted), 0.88);
+}
+
+/* small spinner for list */
+.wallet-item .loading-spinner {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+/* spacing inside panel */
+.wallet-panel-inner {
+  padding: 16px;
+}
+
+.wallet-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 12px 0 14px;
+}
+
+
+
+/* =========================
+   STATUS BADGES (for existing components)
+   ========================= */
+.status-pending    { @apply bg-white/5 text-white/80 border border-white/10 rounded-md px-2 py-1; }
+.status-review     { @apply bg-amber-500/10 text-amber-300 border border-amber-500/20 rounded-md px-2 py-1; }
+.status-accepted   { @apply bg-cyan-500/10  text-cyan-300  border border-cyan-500/20  rounded-md px-2 py-1; }
+.status-working    { @apply bg-blue-500/10  text-blue-300  border border-blue-500/20  rounded-md px-2 py-1; }
+.status-disputed   { @apply bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-md px-2 py-1; }
+.status-completed  { @apply bg-green-500/10 text-green-300 border border-green-500/20 rounded-md px-2 py-1; }
+.status-cancelled  { @apply bg-white/5 text-white/50 border border-white/10 rounded-md px-2 py-1; }
